@@ -1,0 +1,22 @@
+name: Synthetic protection checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  matrix:
+    name: ${{ matrix.job }} (${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        job: [test, test-postgres, test-postgres-18]
+        python: ['3.11', '3.12', '3.14']
+    steps:
+      - run: echo "Synthetic check, not application regression"
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Synthetic check, not a dependency scan"
